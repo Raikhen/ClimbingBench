@@ -1,26 +1,343 @@
 @import "tailwindcss";
 
+/* ── Outdoorsy Design System ────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf9f7;
+  --foreground: #1c1917;
+  --primary: #2d6a4f;
+  --primary-dark: #1b4332;
+  --primary-light: #f0f4f0;
+  --accent: #5c6b73;
+  --accent-light: #f0f2f3;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --error: #dc2626;
+  --muted: #78716c;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --surface: #ffffff;
+  --surface-elevated: #f5f5f4;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0c0a09;
+    --foreground: #e7e5e4;
+    --primary: #52b788;
+    --primary-dark: #2d6a4f;
+    --primary-light: #1a2e1a;
+    --accent: #94a3b8;
+    --accent-light: #1e293b;
+    --success: #22c55e;
+    --warning: #fbbf24;
+    --error: #f87171;
+    --muted: #a8a29e;
+    --border: #292524;
+    --border-strong: #44403c;
+    --surface: #1c1917;
+    --surface-elevated: #292524;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ── Card Utilities ──────────────────────────────────────── */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.card-elevated {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Button Utilities ────────────────────────────────────── */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  background: transparent;
+  border: 2px solid var(--border-strong);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* ── Rank Badges ─────────────────────────────────────────── */
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.rank-badge.gold {
+  background: #fbbf24;
+  color: #78350f;
+}
+
+.rank-badge.silver {
+  background: #d1d5db;
+  color: #374151;
+}
+
+.rank-badge.bronze {
+  background: #fdba74;
+  color: #7c2d12;
+}
+
+/* ── Progress Bar ────────────────────────────────────────── */
+
+.progress-track {
+  width: 100%;
+  height: 0.5rem;
+  background: var(--surface-elevated);
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+/* ── Nav ─────────────────────────────────────────────────── */
+
+.nav-bar {
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Hero Photo ──────────────────────────────────────────── */
+
+.hero-photo {
+  position: relative;
+  background-image: url('/hero-climbing.jpg');
+  background-size: cover;
+  background-position: center 40%;
+}
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.hero-photo > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Spinner ─────────────────────────────────────────────── */
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Leaderboard Table ───────────────────────────────────── */
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.leaderboard-table th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.leaderboard-table td {
+  border-bottom: 1px solid var(--border);
+}
+
+.leaderboard-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.leaderboard-table tbody tr:hover {
+  background-color: var(--primary-light);
+}
+
+/* ── Quiz Option ─────────────────────────────────────────── */
+
+.quiz-option {
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--primary);
+  background-color: rgba(45, 106, 79, 0.05);
+}
+
+.quiz-option.selected {
+  border-color: var(--primary);
+  background-color: rgba(45, 106, 79, 0.08);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+.quiz-option.correct {
+  border-color: var(--success);
+  background-color: rgba(22, 163, 74, 0.08);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.quiz-option.incorrect {
+  border-color: var(--error);
+  background-color: rgba(220, 38, 38, 0.08);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* ── Score Badge ─────────────────────────────────────────── */
+
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.score-badge.high {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+}
+
+.score-badge.medium {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.score-badge.low {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--error);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+/* ── Inline Score Bar (mini) ─────────────────────────────── */
+
+.score-bar-track {
+  width: 4rem;
+  height: 0.375rem;
+  background: var(--surface-elevated);
+  border-radius: 9999px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  border: 1px solid var(--border);
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--primary);
+}
+
+/* ── Human Baseline Row ──────────────────────────────────── */
+
+.human-baseline-row {
+  background-color: var(--accent-light);
+  font-weight: 500;
 }
