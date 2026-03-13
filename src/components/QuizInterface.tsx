@@ -30,11 +30,15 @@ export default function QuizInterface({ questionCount = 40 }: QuizInterfaceProps
   const [responses, setResponses] = useState<QuizResponse[]>([]);
   const [sessionId] = useState(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('climbing_bench_session_id');
-      if (stored) return stored;
-      const newId = uuidv4();
-      localStorage.setItem('climbing_bench_session_id', newId);
-      return newId;
+      try {
+        const stored = localStorage.getItem('climbing_bench_session_id');
+        if (stored) return stored;
+        const newId = uuidv4();
+        localStorage.setItem('climbing_bench_session_id', newId);
+        return newId;
+      } catch {
+        // localStorage unavailable (private browsing, sandboxed iframe, etc.)
+      }
     }
     return uuidv4();
   });
@@ -156,13 +160,14 @@ export default function QuizInterface({ questionCount = 40 }: QuizInterfaceProps
           <div className="space-y-6">
             {/* Quiz Length */}
             <div>
-              <label className="block text-sm font-medium mb-2">
+              <label id="quiz-length-label" className="block text-sm font-medium mb-2">
                 Number of Questions
               </label>
-              <div className="flex gap-3">
+              <div className="flex gap-3" role="group" aria-labelledby="quiz-length-label">
                 {QUIZ_LENGTHS.map((length) => (
                   <button
                     key={length}
+                    aria-pressed={selectedLength === length}
                     onClick={() => setSelectedLength(length)}
                     className={`flex-1 py-2 px-4 rounded-lg border-2 font-medium transition-all ${
                       selectedLength === length
@@ -178,10 +183,11 @@ export default function QuizInterface({ questionCount = 40 }: QuizInterfaceProps
 
             {/* Experience Level */}
             <div>
-              <label className="block text-sm font-medium mb-2">
+              <label htmlFor="climbing-experience" className="block text-sm font-medium mb-2">
                 Climbing Experience (optional)
               </label>
               <select
+                id="climbing-experience"
                 value={experience}
                 onChange={(e) => setExperience(e.target.value as ClimbingExperience | '')}
                 className="w-full px-4 py-2 border border-border rounded-lg bg-surface focus:ring-2 focus:ring-primary focus:border-transparent"
@@ -221,7 +227,7 @@ export default function QuizInterface({ questionCount = 40 }: QuizInterfaceProps
             <span>Question {currentIndex + 1} of {questions.length}</span>
             <span>{responses.filter((r) => r.is_correct).length} correct</span>
           </div>
-          <div className="progress-track">
+          <div className="progress-track" role="progressbar" aria-valuenow={currentIndex + 1} aria-valuemin={1} aria-valuemax={questions.length} aria-label={`Question ${currentIndex + 1} of ${questions.length}`}>
             <div
               className="progress-fill"
               style={{ width: `${progress}%` }}
@@ -273,8 +279,8 @@ export default function QuizInterface({ questionCount = 40 }: QuizInterfaceProps
           <h2 className="text-2xl font-bold mb-6">Quiz Complete!</h2>
 
           {/* Score Donut */}
-          <div className="relative w-36 h-36 mx-auto mb-6">
-            <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
+          <div className="relative w-36 h-36 mx-auto mb-6" role="img" aria-label={`Score: ${percentage.toFixed(0)}%`}>
+            <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90" aria-hidden="true">
               <circle
                 cx="60"
                 cy="60"
@@ -343,7 +349,7 @@ export default function QuizInterface({ questionCount = 40 }: QuizInterfaceProps
   }
 
   return (
-    <div className="flex justify-center items-center py-12">
+    <div className="flex justify-center items-center py-12" role="status" aria-label="Loading quiz">
       <div className="spinner" />
     </div>
   );

@@ -40,8 +40,28 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Dark theme: explicit user choice */
+html[data-theme="dark"] {
+  --background: #0c0a09;
+  --foreground: #e7e5e4;
+  --primary: #52b788;
+  --primary-dark: #2d6a4f;
+  --primary-light: #1a2e1a;
+  --accent: #94a3b8;
+  --accent-light: #1e293b;
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --muted: #a8a29e;
+  --border: #292524;
+  --border-strong: #44403c;
+  --surface: #1c1917;
+  --surface-elevated: #292524;
+}
+
+/* Dark theme: system preference (when no explicit choice) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  html:not([data-theme="light"]) {
     --background: #0c0a09;
     --foreground: #e7e5e4;
     --primary: #52b788;
@@ -64,6 +84,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
 /* ── Card Utilities ──────────────────────────────────────── */
@@ -103,6 +124,11 @@ body {
   background: var(--primary-dark);
 }
 
+.btn-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .btn-primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -127,6 +153,11 @@ body {
   border-color: var(--primary);
   color: var(--primary);
   background: var(--primary-light);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* ── Rank Badges ─────────────────────────────────────────── */
@@ -182,23 +213,32 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-/* ── Hero Photo ──────────────────────────────────────────── */
+/* ── Hero Background ─────────────────────────────────────── */
 
-.hero-photo {
+.hero-bg {
   position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  background-color: var(--primary-dark);
   background-image: url('/hero-climbing.jpg');
   background-size: cover;
   background-position: center 40%;
 }
-.hero-photo::after {
+.hero-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
 }
-.hero-photo > * {
+.hero-bg > * {
   position: relative;
   z-index: 1;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 /* ── Spinner ─────────────────────────────────────────────── */
@@ -228,8 +268,15 @@ body {
 
 .leaderboard-table th,
 .leaderboard-table td {
-  padding: 0.75rem 1rem;
+  padding: 0.75rem 0.5rem;
   text-align: left;
+}
+
+@media (min-width: 640px) {
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 0.75rem 1rem;
+  }
 }
 
 .leaderboard-table th {
@@ -265,25 +312,30 @@ body {
 
 .quiz-option:hover {
   border-color: var(--primary);
-  background-color: rgba(45, 106, 79, 0.05);
+  background-color: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+.quiz-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .quiz-option.selected {
   border-color: var(--primary);
-  background-color: rgba(45, 106, 79, 0.08);
-  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+  background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
 }
 
 .quiz-option.correct {
   border-color: var(--success);
-  background-color: rgba(22, 163, 74, 0.08);
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+  background-color: color-mix(in srgb, var(--success) 8%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 15%, transparent);
 }
 
 .quiz-option.incorrect {
   border-color: var(--error);
-  background-color: rgba(220, 38, 38, 0.08);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+  background-color: color-mix(in srgb, var(--error) 8%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 15%, transparent);
 }
 
 /* ── Score Badge ─────────────────────────────────────────── */
@@ -298,21 +350,21 @@ body {
 }
 
 .score-badge.high {
-  background: rgba(22, 163, 74, 0.1);
+  background: color-mix(in srgb, var(--success) 10%, transparent);
   color: var(--success);
-  border: 1px solid rgba(22, 163, 74, 0.2);
+  border: 1px solid color-mix(in srgb, var(--success) 20%, transparent);
 }
 
 .score-badge.medium {
-  background: rgba(245, 158, 11, 0.1);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
   color: var(--warning);
-  border: 1px solid rgba(245, 158, 11, 0.2);
+  border: 1px solid color-mix(in srgb, var(--warning) 20%, transparent);
 }
 
 .score-badge.low {
-  background: rgba(220, 38, 38, 0.1);
+  background: color-mix(in srgb, var(--error) 10%, transparent);
   color: var(--error);
-  border: 1px solid rgba(220, 38, 38, 0.2);
+  border: 1px solid color-mix(in srgb, var(--error) 20%, transparent);
 }
 
 /* ── Inline Score Bar (mini) ─────────────────────────────── */
@@ -340,4 +392,19 @@ body {
 .human-baseline-row {
   background-color: var(--accent-light);
   font-weight: 500;
+}
+
+/* ── Focus & Motion ──────────────────────────────────────── */
+
+.leaderboard-table th[role="columnheader"] button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

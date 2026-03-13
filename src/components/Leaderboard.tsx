@@ -29,6 +29,7 @@ export default function Leaderboard() {
   const [error, setError] = useState<string | null>(null);
   const [sortField, setSortField] = useState<'rank' | 'score'>('rank');
   const [sortAsc, setSortAsc] = useState(true);
+  // Score is the only sortable column; rank is always default
 
   useEffect(() => {
     fetchLeaderboard();
@@ -79,7 +80,7 @@ export default function Leaderboard() {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center py-12">
+      <div className="flex justify-center items-center py-12" role="status" aria-label="Loading leaderboard">
         <div className="spinner" />
       </div>
     );
@@ -105,11 +106,11 @@ export default function Leaderboard() {
     <div className="w-full">
       {/* Human Baseline Card */}
       {data?.human_baseline && (
-        <div className="card mb-8 p-6 border-l-4 border-l-primary">
-          <div className="flex items-center justify-between">
+        <div className="card mb-8 p-4 sm:p-6 border-l-4 border-l-primary">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-primary" aria-hidden="true">
                   <path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
                 <h3 className="text-lg font-semibold">
@@ -120,7 +121,7 @@ export default function Leaderboard() {
                 {data.human_baseline.total_sessions} participants, {data.human_baseline.total_responses} responses
               </p>
             </div>
-            <div className="text-right">
+            <div className="sm:text-right">
               <div className={getScoreBadgeClass(data.human_baseline.overall_percentage)}>
                 {data.human_baseline.overall_percentage.toFixed(1)}%
               </div>
@@ -134,27 +135,26 @@ export default function Leaderboard() {
 
       {/* Leaderboard Table */}
       {entries.length > 0 ? (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" role="region" aria-label="Leaderboard results" tabIndex={0}>
           <table className="leaderboard-table">
             <thead>
               <tr>
-                <th
-                  className="cursor-pointer hover:text-primary transition-colors"
-                  onClick={() => handleSort('rank')}
-                >
-                  Rank {sortField === 'rank' && (
-                    <span className="text-primary">{sortAsc ? '\u25B2' : '\u25BC'}</span>
-                  )}
-                </th>
+                <th>Rank</th>
                 <th>Model</th>
-                <th>Organization</th>
+                <th className="hidden sm:table-cell">Organization</th>
                 <th
-                  className="cursor-pointer hover:text-primary transition-colors text-right"
-                  onClick={() => handleSort('score')}
+                  role="columnheader"
+                  aria-sort={sortField === 'score' ? (sortAsc ? 'ascending' : 'descending') : 'none'}
+                  className="text-right"
                 >
-                  Score (AVG@3) {sortField === 'score' && (
-                    <span className="text-primary">{sortAsc ? '\u25B2' : '\u25BC'}</span>
-                  )}
+                  <button
+                    className="cursor-pointer hover:text-primary transition-colors w-full text-right"
+                    onClick={() => handleSort('score')}
+                  >
+                    Score (AVG@3) {sortField === 'score' && (
+                      <span className="text-primary">{sortAsc ? '\u25B2' : '\u25BC'}</span>
+                    )}
+                  </button>
                 </th>
                 <th className="text-right">Runs</th>
               </tr>
@@ -173,7 +173,7 @@ export default function Leaderboard() {
                       {entry.model_name}
                     </Link>
                   </td>
-                  <td className="text-muted">
+                  <td className="text-muted hidden sm:table-cell">
                     {entry.provider}
                   </td>
                   <td className="text-right">
@@ -193,7 +193,7 @@ export default function Leaderboard() {
       ) : (
         <div className="text-center py-16">
           <p className="text-muted font-medium">No benchmark results yet.</p>
-          <p className="mt-1 text-sm text-muted/70">
+          <p className="mt-1 text-sm text-muted opacity-70">
             Run the benchmark to see results here.
           </p>
         </div>

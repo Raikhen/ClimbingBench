@@ -121,17 +121,19 @@ function MultipleChoiceOptions({
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" role="radiogroup" aria-label="Answer options">
       {question.options.map((option, index) => {
         const letter = letters[index];
         return (
           <button
             key={letter}
+            role="radio"
+            aria-checked={letter === selectedAnswer}
             className={getOptionClass(letter)}
             onClick={() => !disabled && onAnswer(letter)}
             disabled={disabled}
           >
-            <span className={getLetterClass(letter)}>
+            <span className={getLetterClass(letter)} aria-hidden="true">
               {letter}
             </span>
             <span className="text-left">{option}</span>
@@ -160,7 +162,11 @@ function NumericalInput({
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
+        <label htmlFor="numerical-answer" className="sr-only">
+          Enter your answer in {question.unit}
+        </label>
         <input
+          id="numerical-answer"
           type="number"
           step="any"
           value={selectedAnswer ?? ''}

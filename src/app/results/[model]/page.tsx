@@ -48,7 +48,7 @@ export default function ModelResultsPage({ params }: { params: Promise<{ model: 
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center py-12">
+      <div className="flex justify-center items-center py-12" role="status" aria-label="Loading results">
         <div className="spinner" />
       </div>
     );
@@ -74,7 +74,7 @@ export default function ModelResultsPage({ params }: { params: Promise<{ model: 
   return (
     <div>
       <Link href="/" className="inline-flex items-center gap-1 text-accent hover:underline mb-6 text-sm font-medium">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M15.75 19.5L8.25 12l7.5-7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
         Back to Leaderboard
@@ -90,8 +90,8 @@ export default function ModelResultsPage({ params }: { params: Promise<{ model: 
       {/* Overall Score */}
       <div className="card p-6 mb-8">
         <h2 className="text-lg font-semibold mb-4">Overall Performance</h2>
-        <div className="flex items-center gap-8">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+          <div className="flex items-center gap-4 sm:block">
             <div className={`text-4xl font-bold ${getScoreColor(results.avg_score)}`}>
               {results.avg_score.toFixed(1)}%
             </div>
@@ -114,7 +114,7 @@ export default function ModelResultsPage({ params }: { params: Promise<{ model: 
       {/* Run History */}
       <div className="card p-6">
         <h2 className="text-lg font-semibold mb-4">Run History</h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" role="region" aria-label="Run history" tabIndex={0}>
           <table className="leaderboard-table">
             <thead>
               <tr>
